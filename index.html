@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Geofence Alert System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Bus Location Alert System</h2>
+        
+        <div class="role-selector">
+            <button id="driverRoleBtn" onclick="setRole('driver')">I am the Driver</button>
+            <button id="ownerRoleBtn" onclick="setRole('owner')">I am the Owner</button>
+        </div>
+
+        <hr>
+
+        <div class="stops-manager">
+            <h3>Manage Location Stops</h3>
+            <div class="form-group">
+                <input type="text" id="stopName" placeholder="Stop Name (e.g., Aluva)">
+                <input type="number" id="stopLat" step="any" placeholder="Latitude (e.g., 10.1004)">
+                <input type="number" id="stopLng" step="any" placeholder="Longitude (e.g., 76.3570)">
+                <button id="addStopBtn" class="btn-green">+ Add Stop</button>
+            </div>
+            <ul id="stopsList" class="stops-list">
+                </ul>
+        </div>
+
+        <hr>
+
+        <div id="driver-section" class="hidden">
+            <h3>Driver Tracking Hub</h3>
+            <button id="startTrackingBtn" class="btn-blue">Start Live GPS Broadcast</button>
+            <p>GPS Transmission: <span id="tracking-status" style="font-weight:bold; color:#e74c3c;">Inactive</span></p>
+        </div>
+
+        <div id="alarm-section" class="alarm-box hidden">
+            <h3 class="ringing-text">⚠️ BOUNDARY REACHED!</h3>
+            <p>The bus is within 200m of: <strong id="approaching-stop-name">-</strong></p>
+            <button id="stopAlarmBtn" class="btn-red">STOP ALARM (Both Phones)</button>
+        </div>
+    </div>
+
+    <audio id="alarm-audio" src="alarm.mp3" loop></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
